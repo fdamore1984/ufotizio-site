@@ -14,6 +14,24 @@ export const PROGETTI = {
 
 export const DEVLOG = [
   {
+    id: "2026-11-28-ciccio-citta-viva",
+    data: "2026-11-28",
+    progetto: "ciccio",
+    titolo: { it: "Una città che fuma, piove e sfarfalla", en: "A city that smokes, rains and flickers" },
+    punti: {
+      it: [
+        "Le facciate dei palazzi hanno graffiti, porte, insegne spente, condizionatori, grondaie e colature; al chiuso tubi lungo i muri, manifesti, quadri elettrici e il cartello verde dell'uscita d'emergenza.",
+        "Ogni livello ha i suoi oggetti: cassonetti, semafori caduti, cartelli piegati, cartelloni e statue in città; merce rovesciata e cestini al supermercato; cavi e luci d'emergenza nella metro, funghi nelle fogne; sedie a rotelle, aste per flebo e paraventi all'ospedale; catene coi ganci in fabbrica; piante, tappeti e stendardi nella torre.",
+        "E il clima: nel Centro piove di notte e i lampioni sfarfallano, in periferia la polvere e le carte volano col vento, nelle fogne c'è la nebbia e gocciola dappertutto, dalle auto ribaltate sale il fumo e dai macchinari il vapore. Sul tetto della Torre il boss finale si combatte sotto la pioggia.",
+      ],
+      en: [
+        "Building facades now have graffiti, doors, dead signs, air conditioners, drainpipes and water streaks; indoors, pipes along the walls, posters, electrical boxes and the green emergency exit sign.",
+        "Every level has its own props: dumpsters, fallen traffic lights, bent signs, billboards and statues in the city; spilled goods and baskets in the supermarket; cables and emergency lights in the subway, mushrooms in the sewers; wheelchairs, IV poles and folding screens in the hospital; hanging chains and hooks in the factory; plants, rugs and banners in the tower.",
+        "And the weather: Downtown it rains at night and the street lamps flicker, in the suburbs dust and paper blow in the wind, the sewers are foggy and dripping, smoke rises from flipped cars and steam from the machines. On the Tower roof the final boss fight happens in the rain.",
+      ],
+    },
+  },
+  {
     id: "2026-11-28-ciccio-terreno",
     data: "2026-11-28",
     progetto: "ciccio",
