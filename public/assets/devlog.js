@@ -14,6 +14,22 @@ export const PROGETTI = {
 
 export const DEVLOG = [
   {
+    id: "2026-11-29-ciccio-nuova-partita-plus",
+    data: "2026-11-29",
+    progetto: "ciccio",
+    titolo: { it: "Nuova partita+ e un finale che finisce davvero", en: "New game+ and an ending that really ends" },
+    punti: {
+      it: [
+        "Dopo i titoli di coda il pulsante Torna al titolo ti riporta al menù iniziale: niente più ritorno sul tetto davanti all'elicottero.",
+        "Finita la campagna, nel menù compare Nuova partita+: scegli la partita finita e ricomincia dal primo livello con lo stesso Ciccio, livello, armi, oggetti e rottami compresi. A ogni giro i nemici sono più forti e le élite più frequenti.",
+      ],
+      en: [
+        "After the credits the Quit to title button takes you back to the main menu: no more ending up on the roof in front of the helicopter.",
+        "Once the campaign is done, New game+ appears in the menu: pick the finished game and start again from the first level with the same Cheech, level, weapons, items and scrap included. Every round the enemies get tougher and elites show up more often.",
+      ],
+    },
+  },
+  {
     id: "2026-11-28-ciccio-citta-viva",
     data: "2026-11-28",
     progetto: "ciccio",
