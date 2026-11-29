@@ -14,6 +14,24 @@ export const PROGETTI = {
 
 export const DEVLOG = [
   {
+    id: "2026-11-29-ciccio-carneficina-web-fluido",
+    data: "2026-11-29",
+    progetto: "ciccio",
+    titolo: { it: "Più carneficina e un gioco più fluido nel browser", en: "More carnage and a smoother game in the browser" },
+    punti: {
+      it: [
+        "Molti più nemici: ogni predone si porta dietro un branco di zombie e le ondate delle arene sono piene di zombie in più. Monete, sfere d'esperienza, vita e batterie piovono da ogni nemico abbattuto, con esperienza e bottino ricalibrati per restare bilanciati.",
+        "Nel browser il gioco è molto più fluido, anche sui telefoni: il terreno si prepara una volta sola invece di ridisegnarlo camminando, la minimappa e gli oggetti animati costano meno e, se il telefono non tiene i 60 fotogrammi al secondo, la risoluzione si abbassa da sola. Le versioni per PC restano com'erano.",
+        "Nuova copertina: lo sguardo di Ciccio da vicinissimo, con le fiamme negli occhi.",
+      ],
+      en: [
+        "Many more enemies: every raider brings along a pack of zombies and arena waves are packed with extra zombies. Coins, experience orbs, health and batteries rain from every enemy you take down, with experience and loot retuned to stay balanced.",
+        "In the browser the game is much smoother, even on phones: the ground is prepared once instead of being redrawn as you walk, the minimap and animated objects cost less and, if the phone can't keep 60 frames per second, the resolution lowers on its own. The PC versions stay as they were.",
+        "New cover: Cheech's glare up close, with flames in his eyes.",
+      ],
+    },
+  },
+  {
     id: "2026-11-29-ciccio-nuova-partita-plus",
     data: "2026-11-29",
     progetto: "ciccio",
