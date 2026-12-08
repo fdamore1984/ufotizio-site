@@ -71,12 +71,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
 .presentazione .chiudi { position: absolute; top: 12px; right: 12px; padding: 2px 12px; font-size: 15px; }
 .presentazione .chiudi::after { content: " ✕"; }
 .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-.game { background: var(--panel) var(--grana); border: 4px solid var(--ink); border-radius: 20px; overflow: hidden; color: var(--text); text-decoration: none;
+.game { padding: 20px 24px 22px; background: var(--panel) var(--grana); border: 4px solid var(--ink); border-radius: 20px; color: var(--text); text-decoration: none;
   box-shadow: 8px 8px 0 var(--ombra); transition: transform .12s, box-shadow .12s; }
 .game:hover { transform: translate(-3px, -3px) rotate(-.5deg); box-shadow: 11px 11px 0 var(--ombra); }
-.game img { width: 100%; display: block; aspect-ratio: 630 / 500; object-fit: cover; border-bottom: 4px solid var(--ink); }
-.game div { padding: 12px 18px 16px; }
-.game h2 { margin: 0 0 4px; font-size: 24px; text-shadow: 2px 2px 0 var(--ink); }
+.game h2 { margin: 0 0 6px; font-size: 30px; text-shadow: 2px 2px 0 var(--ink); }
 .game p { margin: 0; color: var(--muted); }
 .play { display: flex; flex-direction: column; gap: 12px; }
 .play iframe { width: 100%; aspect-ratio: 16 / 9; border: 4px solid var(--ink); background: #000; border-radius: 14px; box-shadow: 8px 8px 0 var(--ombra); }
@@ -128,12 +126,17 @@ body.full #exit-fullscreen { display: block; position: fixed; top: 8px; left: 8p
 .voce h2 { margin: 2px 0 6px; font-size: 22px; }
 .voce ul { padding-left: 20px; margin: 0; }
 .voce li { margin-bottom: 4px; }
+/* Vecchie ancore dentro la voce (VECCHIE_ANCORE in devlog.js): portano in
+   cima alla scheda come il suo id. */
+.voce .ancora { display: block; scroll-margin-top: 26px; }
 footer { text-align: center; padding: 8px 16px 32px; color: var(--soft); font-size: 15px; }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
 footer p { margin: 6px 0 0; }
 body.full footer { display: none; }
 @media (max-width: 560px) {
-  header .logo span { display: none; }
+  /* La scritta sparisce alla vista ma resta il nome del link alla home per
+     gli screen reader (l'immagine del logo ha alt vuoto). */
+  header .logo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .benvenuto { flex-direction: column; align-items: stretch; }
   .benvenuto img { align-self: center; width: 96px; height: 96px; }
   .fumetto::before { left: 50%; top: -24px; margin-left: -10px; border: 10px solid transparent; border-bottom: 14px solid var(--ink); }

@@ -4,6 +4,10 @@
 // questo browser. Il link "Cookie" nel piè di pagina (data-cookie) riapre il
 // banner per cambiarla. Si usa la "Consent Mode" di Google con tutto negato
 // di base. I testi stanno in assets/testi.js (chiavi "cookie.*").
+//
+// Lo snippet che Google consiglia di incollare in <head> non va nelle
+// pagine: tutto parte da qui. Con lo snippet il tag riceveva due "config"
+// (il primo prima del consenso di base) e contava ogni pagina due volte.
 import { t } from "/assets/lingua.js";
 import { PAGINE } from "/assets/pagine.js";
 

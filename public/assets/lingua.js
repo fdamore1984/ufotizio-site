@@ -14,7 +14,6 @@
 // I testi stanno in assets/testi.js. Nelle pagine si scrivono con
 // data-testo="chiave" (contenuto), data-testo-placeholder, data-testo-alt e
 // data-testo-title (attributi), data-lista="chiave" (voci di un elenco),
-// data-immagine="/percorso-{lingua}.png" (immagini con i testi),
 // data-link="pagina" (link alle pagine del sito) e, su <html>,
 // data-titolo="chiave" (titolo della pagina); il testo in italiano scritto
 // nell'HTML è solo quello di riserva.
@@ -90,7 +89,6 @@ export function applica() {
       return li;
     }));
   }
-  for (const nodo of document.querySelectorAll("[data-immagine]")) nodo.src = nodo.dataset.immagine.replace("{lingua}", lingua);
   for (const nodo of document.querySelectorAll("[data-link]")) {
     const destinazione = PAGINE[nodo.dataset.link];
     if (destinazione) nodo.href = destinazione.percorso[lingua];
