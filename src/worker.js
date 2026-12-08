@@ -115,7 +115,8 @@ const CSP = [
   "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self'",
   `connect-src 'self' https://${SUPABASE} wss://${SUPABASE} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://challenges.cloudflare.com https://cloudflareinsights.com`,
-  "frame-src 'self' https://challenges.cloudflare.com",
+  // Il tag di Google a volte apre un iframe nascosto da googletagmanager.com.
+  "frame-src 'self' https://challenges.cloudflare.com https://*.googletagmanager.com",
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",
