@@ -23,6 +23,20 @@
       <p class="info" data-testo="home.info">Si gioca nel browser con tastiera e mouse, controller o touch. Con un account i salvataggi ti seguono su ogni dispositivo.</p>
     </div>
   </section>
+  <!-- I giochi subito sotto il saluto; "Ultimo aggiornamento" (data-aggiornato)
+       è la data dell'ultima voce del devlog del gioco, scritta dal Worker. -->
+  <div class="games">
+    <a class="game" href="/ciccio-massacro" data-link="ciccio">
+      <h2 data-testo="ciccio.nome">Ciccio Massacro</h2>
+      <p data-testo="ciccio.descrizione">Action RPG post-apocalittico: motosega, bazooka e una città in rovina.</p>
+      <p class="aggiornato" data-aggiornato="ciccio"></p>
+    </a>
+    <a class="game" href="/gobelino" data-link="gobelino">
+      <h2 data-testo="gobelino.nome">Gobelino</h2>
+      <p data-testo="gobelino.descrizione">Action RPG fantasy con un goblin, spada e magia.</p>
+      <p class="aggiornato" data-aggiornato="gobelino"></p>
+    </a>
+  </div>
   <!-- Chi ha creato Ufotizio: si può nascondere e riaprire dalla pillola;
        la scelta resta in questo browser (ufotizio-autore). -->
   <details class="autore" id="autore" open>
@@ -51,16 +65,6 @@
       });
     })();
   </script>
-  <div class="games">
-    <a class="game" href="/ciccio-massacro" data-link="ciccio">
-      <h2 data-testo="ciccio.nome">Ciccio Massacro</h2>
-      <p data-testo="ciccio.descrizione">Action RPG post-apocalittico: motosega, bazooka e una città in rovina.</p>
-    </a>
-    <a class="game" href="/gobelino" data-link="gobelino">
-      <h2 data-testo="gobelino.nome">Gobelino</h2>
-      <p data-testo="gobelino.descrizione">Action RPG fantasy con un goblin, spada e magia.</p>
-    </a>
-  </div>
   <section class="novita">
     <h2 data-testo="home.novita">Ultime novità</h2>
     <ul id="novita"></ul>

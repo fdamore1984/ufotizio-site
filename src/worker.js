@@ -4,7 +4,7 @@
 import { serveGame } from "./games.js";
 import { contatti } from "./contatti.js";
 import { PAGINE, SITO } from "../public/assets/pagine.js";
-import { rendi, robots, sitemap, trova } from "./pagine.js";
+import { FEED, feed, rendi, robots, sitemap, trova } from "./pagine.js";
 
 // Paesi dove il sito si apre in italiano (la prima volta, vedi
 // public/assets/lingua.js); negli altri si apre in inglese.
@@ -44,6 +44,7 @@ async function rispondi(request, env) {
   if (path === "/api/contatti") return contatti(request, env);
   if (path === "/robots.txt") return robots();
   if (path === "/sitemap.xml") return sitemap();
+  if (path === FEED.it || path === FEED.en) return feed(path === FEED.en ? "en" : "it");
   if (path === "/en") return Response.redirect(url.origin + "/en/" + url.search, 301);
 
   // Vecchi indirizzi con .html delle pagine: un solo indirizzo per pagina.

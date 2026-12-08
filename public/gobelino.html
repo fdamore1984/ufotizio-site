@@ -16,7 +16,11 @@
 <header><a class="logo" href="/" data-link="home"><img src="/assets/ufotizio.png" alt=""><span>Ufotizio</span></a><nav class="menu"><a href="/devlog" data-link="devlog" data-testo="nav.devlog">Devlog</a><a id="lingua" class="lingua" href="/en/">EN</a></nav><div id="account"></div></header>
 <main class="play">
   <h1 class="titolo-gioco" data-testo="gobelino.nome">Gobelino</h1>
-  <iframe id="game" title="Gobelino" data-testo-title="gobelino.nome" allow="gamepad; fullscreen; autoplay"></iframe>
+  <!-- Il gioco si scarica solo quando si preme Gioca (vedi play.js). -->
+  <div class="schermo">
+    <iframe id="game" title="Gobelino" data-testo-title="gobelino.nome" allow="gamepad; fullscreen; autoplay"></iframe>
+    <button id="gioca" class="gioca" type="button" data-testo="gioco.gioca">Gioca</button>
+  </div>
   <div class="bar">
     <span id="hint"></span>
     <button id="fullscreen" data-testo="gioco.schermo">Schermo intero</button>
@@ -30,6 +34,12 @@
   </section>
   <section class="itch" data-game="gobelino" data-nome="gobelino.nome" data-itch="https://fdamore1984.itch.io/gobelino">
     <h2 data-testo="itch.titolo">Il gioco</h2>
+  </section>
+  <!-- Le ultime voci del devlog del gioco, scritte dal Worker (data-devlog). -->
+  <section class="novita-gioco">
+    <h2 data-testo="gioco.novita">Ultime novità del gioco</h2>
+    <div class="voci" data-devlog="gobelino"></div>
+    <a class="button" href="/devlog" data-link="devlog" data-testo="home.tutte">Tutto il devlog</a>
   </section>
 </main>
 <footer>

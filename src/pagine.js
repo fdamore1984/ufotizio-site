@@ -11,6 +11,8 @@ import { DEVLOG, PROGETTI, VECCHIE_ANCORE } from "../public/assets/devlog.js";
 const LINGUE = ["it", "en"];
 const LOCALE = { it: "it_IT", en: "en_US" };
 const AUTORE = { "@type": "Person", name: "fdamore1984", url: "https://fdamore1984.itch.io" };
+// Feed RSS del devlog, uno per lingua (vedi feed()).
+export const FEED = { it: "/devlog.xml", en: "/en/devlog.xml" };
 
 // La pagina di un indirizzo, con la sua lingua.
 export function trova(path) {
@@ -41,6 +43,7 @@ function datiStrutturati(id, pagina, lingua) {
   if (pagina.gioco) {
     const gioco = pagina.gioco;
     const altroNome = testo(lingua === "it" ? "en" : "it", gioco.nome);
+    const ultima = DEVLOG.find((voce) => voce.progetto === id);
     return {
       "@context": "https://schema.org",
       "@type": "VideoGame",
@@ -49,6 +52,7 @@ function datiStrutturati(id, pagina, lingua) {
       description: t(gioco.intro),
       url,
       ...(pagina.immagine ? { image: SITO + pagina.immagine } : {}),
+      ...(ultima ? { dateModified: ultima.data } : {}),
       genre: gioco.genere,
       gamePlatform: ["Web browser", "Windows", "Linux", "Steam Deck"],
       operatingSystem: "Windows, Linux, SteamOS, Web",
@@ -109,6 +113,7 @@ function intestazione(id, pagina, lingua) {
     `<meta property="og:locale" content="${LOCALE[lingua]}">`,
     `<meta property="og:locale:alternate" content="${LOCALE[altra]}">`,
     `<meta name="twitter:card" content="summary">`,
+    `<link rel="alternate" type="application/rss+xml" title="${escape(t("devlog.feed"))}" href="${SITO + FEED[lingua]}">`,
     `<script type="application/ld+json">${JSON.stringify(datiStrutturati(id, pagina, lingua)).replace(/</g, "\\u003c")}</script>`,
   ];
   return tag.join("\n") + "\n";
@@ -123,6 +128,19 @@ function voceDevlog(voce, lingua) {
   return `<article class="voce" id="${voce.id}">${ancore}
 <p class="quando"><time datetime="${voce.data}">${data(voce.data, lingua)}</time> · <a href="${link}">${escape(testo(lingua, progetto.nome))}</a></p>
 <h2>${escape(voce.titolo[lingua])}</h2>
+<ul>${punti}</ul>
+</article>
+`;
+}
+
+// Una voce del devlog nella pagina del suo gioco: il titolo porta alla voce
+// nel devlog.
+function voceGioco(voce, lingua) {
+  const devlog = PAGINE.devlog.percorso[lingua];
+  const punti = voce.punti[lingua].map((punto) => `<li>${escape(punto)}</li>`).join("");
+  return `<article class="voce">
+<p class="quando"><time datetime="${voce.data}">${data(voce.data, lingua)}</time></p>
+<h3><a href="${devlog}#${voce.id}">${escape(voce.titolo[lingua])}</a></h3>
 <ul>${punti}</ul>
 </article>
 `;
@@ -173,7 +191,28 @@ export function rendi(risposta, { id, pagina, lingua }, linguaPaese) {
       },
     })
     .on("#devlog", { element(e) { e.setInnerContent(DEVLOG.map((voce) => voceDevlog(voce, lingua)).join(""), { html: true }); } })
-    .on("#novita", { element(e) { e.setInnerContent(novita(lingua), { html: true }); } });
+    .on("#novita", { element(e) { e.setInnerContent(novita(lingua), { html: true }); } })
+    // Home: sotto ogni gioco la data della sua ultima voce del devlog.
+    .on("[data-aggiornato]", {
+      element(e) {
+        const voce = DEVLOG.find((v) => v.progetto === e.getAttribute("data-aggiornato"));
+        if (!voce) {
+          e.remove();
+          return;
+        }
+        e.setInnerContent(`${escape(t("home.aggiornato"))} <time datetime="${voce.data}">${data(voce.data, lingua)}</time>`, { html: true });
+      },
+    })
+    // Pagina di un gioco: le sue ultime due voci del devlog. lang dice in che
+    // lingua sono scritte (play.js le riprende se la lingua la cambia il gioco).
+    .on("[data-devlog]", {
+      element(e) {
+        const voci = DEVLOG.filter((v) => v.progetto === e.getAttribute("data-devlog")).slice(0, 2);
+        e.setAttribute("lang", lingua);
+        e.setInnerContent(voci.map((voce) => voceGioco(voce, lingua)).join(""), { html: true });
+      },
+    })
+    .on("[data-feed]", { element(e) { e.setAttribute("href", FEED[lingua]); } });
 
   const headers = new Headers(risposta.headers);
   headers.delete("etag");
@@ -198,6 +237,39 @@ ${url.join("\n")}
 </urlset>
 `;
   return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
+}
+
+// Feed RSS del devlog in una lingua: una voce per settimana e progetto, con i
+// punti come elenco HTML. guid è l'indirizzo della voce, che non cambia anche
+// quando la voce della settimana si aggiorna.
+export function feed(lingua) {
+  const t = (chiave) => testo(lingua, chiave);
+  const devlog = SITO + PAGINE.devlog.percorso[lingua];
+  const quando = (giorno) => new Date(giorno + "T00:00:00Z").toUTCString();
+  const voci = DEVLOG.map((voce) => {
+    const punti = voce.punti[lingua].map((punto) => `<li>${escape(punto)}</li>`).join("");
+    return `<item>
+<title>${escape(t(PROGETTI[voce.progetto].nome) + ": " + voce.titolo[lingua])}</title>
+<link>${devlog}#${voce.id}</link>
+<guid isPermaLink="true">${devlog}#${voce.id}</guid>
+<pubDate>${quando(voce.data)}</pubDate>
+<description>${escape(`<ul>${punti}</ul>`)}</description>
+</item>`;
+  });
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${escape(t("devlog.titolo") + " · Ufotizio")}</title>
+<link>${devlog}</link>
+<atom:link href="${SITO + FEED[lingua]}" rel="self" type="application/rss+xml"/>
+<description>${escape(t("devlog.meta"))}</description>
+<language>${lingua}</language>
+<lastBuildDate>${quando(DEVLOG[0].data)}</lastBuildDate>
+${voci.join("\n")}
+</channel>
+</rss>
+`;
+  return new Response(xml, { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }
 
 export function robots() {
