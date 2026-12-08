@@ -23,6 +23,24 @@ export const PROGETTI = {
 
 export const DEVLOG = [
   {
+    id: "2026-12-07-sito",
+    data: "2026-12-08",
+    progetto: "sito",
+    titolo: { it: "Devlog più corto e una nuova scheda per Ciccio Massacro", en: "A shorter devlog and a new Cheech Carnage page" },
+    punti: {
+      it: [
+        "Il devlog ha una voce a settimana per ogni gioco e per il sito: più corto e più facile da leggere.",
+        "La scheda di Ciccio Massacro racconta il gioco com'è oggi: la campagna in otto livelli, le armi nuove e Nuova partita+.",
+        "Sui telefoni le copertine dei giochi in home non sono più tagliate ai lati.",
+      ],
+      en: [
+        "The devlog now has one entry a week per game and for the site: shorter and easier to read.",
+        "The Cheech Carnage page describes the game as it is today: the eight-level campaign, the new weapons and New game+.",
+        "On phones the game covers on the home page are no longer cropped at the sides.",
+      ],
+    },
+  },
+  {
     id: "2026-11-23-ciccio",
     data: "2026-11-29",
     progetto: "ciccio",
