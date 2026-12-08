@@ -6,7 +6,7 @@
 // dati strutturati. Da qui escono anche sitemap.xml e robots.txt.
 import { TESTI } from "../public/assets/testi.js";
 import { PAGINE, SITO } from "../public/assets/pagine.js";
-import { DEVLOG, PROGETTI } from "../public/assets/devlog.js";
+import { DEVLOG, PROGETTI, VECCHIE_ANCORE } from "../public/assets/devlog.js";
 
 const LINGUE = ["it", "en"];
 const LOCALE = { it: "it_IT", en: "en_US" };
@@ -122,7 +122,9 @@ function voceDevlog(voce, lingua) {
   const progetto = PROGETTI[voce.progetto];
   const link = PAGINE[progetto.pagina].percorso[lingua];
   const punti = voce.punti[lingua].map((punto) => `<li>${escape(punto)}</li>`).join("");
-  return `<article class="voce" id="${voce.id}">
+  // Gli id delle voci di prima, confluite in questa: i vecchi link restano buoni.
+  const ancore = (VECCHIE_ANCORE[voce.id] ?? []).map((vecchio) => `<span class="ancora" id="${vecchio}"></span>`).join("");
+  return `<article class="voce" id="${voce.id}">${ancore}
 <p class="quando"><time datetime="${voce.data}">${data(voce.data, lingua)}</time> · <a href="${link}">${escape(testo(lingua, progetto.nome))}</a></p>
 <h2>${escape(voce.titolo[lingua])}</h2>
 <ul>${punti}</ul>
