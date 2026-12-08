@@ -16,51 +16,35 @@
 <body>
 <header><a class="logo" href="/" data-link="home"><img src="/assets/ufotizio.png" alt=""><span>Ufotizio</span></a><nav class="menu"><a href="/devlog" data-link="devlog" data-testo="nav.devlog">Devlog</a></nav><div id="account"></div></header>
 <main>
-  <h1 data-testo="account.titolo">Accedi</h1>
-  <p data-testo="account.spiegazione">Scrivi la tua email: ti mandiamo un link per entrare, senza password. Se non hai ancora un account, viene creato al primo accesso.</p>
-  <form id="login">
-    <input id="email" type="email" required placeholder="nome@esempio.it" data-testo-placeholder="account.email" autocomplete="email">
-    <button type="submit" data-testo="account.invia">Mandami il link</button>
-  </form>
-  <p id="status"></p>
+  <section id="accedi">
+    <h1 data-testo="account.titolo">Accedi</h1>
+    <p data-testo="account.spiegazione">Scrivi la tua email: ti mandiamo un link per entrare, senza password. Se non hai ancora un account, viene creato al primo accesso.</p>
+    <form id="login">
+      <input id="email" type="email" required placeholder="nome@esempio.it" data-testo-placeholder="account.email" autocomplete="email">
+      <button type="submit" data-testo="account.invia">Mandami il link</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+  <!-- Con l'accesso fatto (account/pagina.js): salvataggi e cancellazione
+       dell'account. -->
+  <section id="gestione" class="gestione" hidden>
+    <h1 data-testo="account.gestione.titolo">Il tuo account</h1>
+    <p class="connesso"><span data-testo="account.connesso">Hai fatto l'accesso come</span> <strong id="email-account"></strong></p>
+    <p><button type="button" id="esci" data-testo="account.esci">Esci</button></p>
+    <h2 data-testo="account.salvataggi.titolo">Salvataggi</h2>
+    <p data-testo="account.salvataggi.spiegazione">I salvataggi dei giochi che stanno sul tuo account. Se li cancelli, spariscono anche dagli altri dispositivi la prossima volta che apri il gioco.</p>
+    <ul id="salvataggi" class="salvataggi"></ul>
+    <p id="esito-salvataggi" role="status"></p>
+    <h2 data-testo="account.cancella.titolo">Cancellare l'account</h2>
+    <p data-testo="account.cancella.spiegazione">Cancella dal sito il tuo account, la tua email e tutti i tuoi salvataggi. Non si può tornare indietro.</p>
+    <p><button type="button" id="cancella-account" class="pericolo" data-testo="account.cancella.pulsante">Cancella l'account</button></p>
+    <p id="esito-account" role="status"></p>
+  </section>
 </main>
 <footer>
   <nav><a href="/" data-link="home" data-testo="nav.giochi">Giochi</a> · <a href="/ciccio-massacro" data-link="ciccio" data-testo="ciccio.nome">Ciccio Massacro</a> · <a href="/gobelino" data-link="gobelino" data-testo="gobelino.nome">Gobelino</a> · <a href="/devlog" data-link="devlog" data-testo="nav.devlog">Devlog</a> · <a href="https://fdamore1984.itch.io">itch.io</a> · <a href="/contattami" data-link="contatti" data-testo="nav.contatti">Contattami</a> · <a href="/privacy" data-link="privacy" data-testo="nav.privacy">Privacy</a> · <a href="#cookie" data-cookie data-testo="nav.cookie">Cookie</a></nav>
   <p data-testo="footer.creato">Giochi creati da fdamore1984 con Claude Code.</p>
 </footer>
-<script type="module">
-// Accesso con link via email (magic link di Supabase): il link riporta qui
-// e poi alla pagina da cui si è partiti (?back=).
-import { supabase, ready } from "/account/cloud.js";
-import { t } from "/assets/lingua.js";
-// Solo pagine di questo sito: l'indirizzo si risolve come farebbe il
-// browser (che per esempio legge "/\altro-sito" come "//altro-sito") e si
-// tiene solo se resta su questa origine.
-function stessoSito(indirizzo) {
-  try {
-    const url = new URL(indirizzo, location.origin);
-    return url.origin === location.origin ? url.pathname + url.search + url.hash : "/";
-  } catch (e) {
-    return "/";
-  }
-}
-const target = stessoSito(new URLSearchParams(location.search).get("back") || "/");
-const status = document.getElementById("status");
-await ready;
-const { data } = await supabase.auth.getSession();
-if (data.session) {
-  location.replace(target);
-} else {
-  document.getElementById("login").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    status.textContent = t("account.invio");
-    const { error } = await supabase.auth.signInWithOtp({
-      email: document.getElementById("email").value,
-      options: { emailRedirectTo: location.origin + "/account.html?back=" + encodeURIComponent(target) },
-    });
-    status.textContent = error ? t("account.errore") + error.message : t("account.fatto");
-  });
-}
-</script>
+<script type="module" src="/account/pagina.js"></script>
 </body>
 </html>

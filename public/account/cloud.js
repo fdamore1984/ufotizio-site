@@ -1,8 +1,8 @@
 // Account del sito (Supabase) e salvataggi dei giochi.
 // Ogni pagina lo importa come modulo: crea il client, aggiorna l'intestazione
-// (Accedi, oppure l'icona del profilo con email ed Esci) e definisce window.ufotizioCloud, l'oggetto che i
-// giochi usano per i salvataggi e la lingua (contratto in docs/web.md nei repo
-// dei giochi).
+// (Accedi, oppure l'icona del profilo con email, Gestisci l'account ed Esci) e
+// definisce window.ufotizioCloud, l'oggetto che i giochi usano per i
+// salvataggi e la lingua (contratto in docs/web.md nei repo dei giochi).
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { lingua, imposta, t } from "/assets/lingua.js";
 
@@ -37,7 +37,8 @@ function chiudiProfilo() {
 }
 
 // Con l'accesso fatto l'intestazione mostra solo l'icona del profilo:
-// toccandola si apre sotto un riquadro con l'email dell'account ed Esci.
+// toccandola si apre sotto un riquadro con l'email dell'account, il link alla
+// pagina dell'account ed Esci.
 function profilo(box) {
   const pulsante = document.createElement("button");
   pulsante.type = "button";
@@ -59,6 +60,11 @@ function profilo(box) {
   const email = document.createElement("p");
   email.className = "email";
   email.textContent = session.user.email || userName();
+  // La pagina dell'account, coi salvataggi e la cancellazione dell'account.
+  const gestisci = document.createElement("a");
+  gestisci.className = "gestisci";
+  gestisci.href = "/account";
+  gestisci.textContent = t("account.gestisci");
   const out = document.createElement("button");
   out.type = "button";
   out.textContent = t("account.esci");
@@ -66,7 +72,7 @@ function profilo(box) {
     await supabase.auth.signOut();
     location.reload();
   });
-  riquadro.append(etichetta, email, out);
+  riquadro.append(etichetta, email, gestisci, out);
 
   pulsante.addEventListener("click", () => {
     const apri = riquadro.hidden;
@@ -94,7 +100,7 @@ function updateHeader() {
     profilo(box);
   } else {
     const login = document.createElement("a");
-    login.href = "/account.html?back=" + encodeURIComponent(location.pathname);
+    login.href = "/account?back=" + encodeURIComponent(location.pathname);
     login.textContent = t("account.accedi");
     box.append(login);
   }
