@@ -21,4 +21,11 @@
   contratto fra sito e giochi per i salvataggi è `window.ufotizioCloud`
   (vedi `docs/web.md` nei repo dei giochi): se cambia, va cambiato insieme
   nei giochi e in `account/cloud.js`.
+- Le pagine hanno una Content-Security-Policy (`CSP` in `src/worker.js`):
+  niente script scritti dentro le pagine (vanno in file a parte) e ogni
+  servizio esterno nuovo (uno script, un'API, un iframe) va aggiunto lì,
+  altrimenti il browser lo blocca.
+- Prima di ogni commit: `node tools/controlla.mjs`, che controlla queste
+  regole (testi nelle due lingue, devlog, pagine, copertine, CSP, sintassi);
+  gira anche su GitHub a ogni pull request.
 - Mai segreti nel repo: solo la chiave publishable di Supabase.

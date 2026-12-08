@@ -9,10 +9,14 @@
 //   che ci sono (devlog.js).
 // - Le pagine usano solo testi, pagine e progetti che esistono.
 // - Niente copertine dei giochi (in home e come og:image).
+// - La CSP del Worker permette gli script scritti nelle pagine e Supabase, e
+//   il file principale del Worker esporta solo oggetti e funzioni (come
+//   vuole Cloudflare).
 // - Tutti i file JavaScript si leggono senza errori di sintassi.
 // Senza dipendenze: basta Node 22.
 
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -121,6 +125,37 @@ for (const nome of html) {
 const giochi = /<div class="games">([\s\S]*?)<\/div>/.exec(readFileSync("public/index.html", "utf8"));
 if (!giochi) avviso("index.html: non trovo le schede dei giochi (div.games)");
 else if (/<img\b|<picture\b/.test(giochi[1])) errore("index.html: le schede dei giochi sono di solo testo, niente copertine (CLAUDE.md)");
+
+// --- Content-Security-Policy (src/worker.js) ------------------------------
+// Gli script scritti dentro le pagine girano solo se il loro hash è nella
+// CSP del Worker; Supabase deve restare fra gli indirizzi permessi.
+const worker = readFileSync("src/worker.js", "utf8");
+for (const nome of html) {
+  const testo = readFileSync(join("public", nome), "utf8");
+  for (const [, attributi = "", codice] of testo.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)) {
+    if (/\bsrc=/.test(attributi) || /application\/ld\+json/.test(attributi)) continue;
+    const hash = "'sha256-" + createHash("sha256").update(codice, "utf8").digest("base64") + "'";
+    if (!worker.includes(hash)) {
+      errore(`${nome}: c'è uno script scritto nella pagina che la CSP blocca. Meglio spostarlo in un file a parte; se deve restare lì, in src/worker.js va il suo hash: ${hash}`);
+    }
+  }
+}
+const supabase = /const SUPABASE_URL = "https:\/\/([^"]+)"/.exec(readFileSync("public/account/cloud.js", "utf8"))?.[1];
+if (!supabase) avviso("cloud.js: non trovo SUPABASE_URL");
+else if (!worker.includes(`const SUPABASE = "${supabase}"`)) errore(`src/worker.js: la CSP deve permettere ${supabase}, l'indirizzo di Supabase in public/account/cloud.js`);
+
+// Dal file principale del Worker Cloudflare accetta solo esportazioni che
+// sono oggetti o funzioni (gestori): una stringa esportata blocca l'avvio.
+try {
+  const moduloWorker = await import("../src/worker.js");
+  for (const [nome, valore] of Object.entries(moduloWorker)) {
+    if (valore === null || !["object", "function"].includes(typeof valore)) {
+      errore(`src/worker.js: "${nome}" è esportato ma non è un oggetto né una funzione, e Cloudflare non avvia il Worker (togli export)`);
+    }
+  }
+} catch (e) {
+  errore(`src/worker.js: non si carica (${e.message})`);
+}
 
 // --- Sintassi dei file JavaScript ----------------------------------------
 // Sono moduli: si copia ognuno in un .mjs e lo si fa leggere a Node.
