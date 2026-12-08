@@ -23,6 +23,24 @@ export const PROGETTI = {
 
 export const DEVLOG = [
   {
+    id: "2026-12-07-ciccio",
+    data: "2026-12-08",
+    progetto: "ciccio",
+    titolo: { it: "Vedi chi ti spara: frecce, telecamera più larga e aggancio più furbo", en: "See who's shooting at you: arrows, a wider camera and smarter lock-on" },
+    punti: {
+      it: [
+        "In combattimento la telecamera si allarga un poco, così vedi anche chi spara da lontano.",
+        "Chi ti prende di mira da fuori dall'inquadratura ha una freccia arancione sul bordo dello schermo, che lampeggia quando il colpo sta per partire.",
+        "Col controller l'aggancio sceglie il nemico più pericoloso: prima chi carica o mira, poi élite e tiratori, gli zombie per ultimi.",
+      ],
+      en: [
+        "In combat the camera pulls back a little, so you can also see who's shooting from afar.",
+        "Anyone aiming at you from off-screen gets an orange arrow on the edge of the screen, flashing when the shot is about to go off.",
+        "With a controller the lock-on picks the most dangerous enemy: whoever is charging or aiming first, then elites and gunners, zombies last.",
+      ],
+    },
+  },
+  {
     id: "2026-12-07-sito",
     data: "2026-12-08",
     progetto: "sito",
@@ -262,6 +280,7 @@ export const DEVLOG = [
 // dentro quella voce, così i vecchi link /devlog#... portano ancora nel posto
 // giusto. Non si aggiungono più.
 export const VECCHIE_ANCORE = {
+  "2026-12-07-ciccio": ["2026-12-08-ciccio-frecce-aggancio"],
   "2026-11-23-ciccio": [
     "2026-11-29-ciccio-carneficina-web-fluido", "2026-11-29-ciccio-nuova-partita-plus",
     "2026-11-28-ciccio-citta-viva", "2026-11-28-ciccio-terreno", "2026-11-27-ciccio-uscite-livelli",
