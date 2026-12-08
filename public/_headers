@@ -5,3 +5,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+
+# I font non cambiano: se un giorno cambia il file, cambia anche il nome.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

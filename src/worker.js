@@ -4,7 +4,7 @@
 import { serveGame } from "./games.js";
 import { contatti } from "./contatti.js";
 import { PAGINE, SITO } from "../public/assets/pagine.js";
-import { rendi, robots, sitemap, trova } from "./pagine.js";
+import { FEED, feed, rendi, robots, sitemap, trova } from "./pagine.js";
 
 // Paesi dove il sito si apre in italiano (la prima volta, vedi
 // public/assets/lingua.js); negli altri si apre in inglese.
@@ -44,6 +44,7 @@ async function rispondi(request, env) {
   if (path === "/api/contatti") return contatti(request, env);
   if (path === "/robots.txt") return robots();
   if (path === "/sitemap.xml") return sitemap();
+  if (path === FEED.it || path === FEED.en) return feed(path === FEED.en ? "en" : "it");
   if (path === "/en") return Response.redirect(url.origin + "/en/" + url.search, 301);
 
   // Vecchi indirizzi con .html delle pagine: un solo indirizzo per pagina.
@@ -90,11 +91,45 @@ export const SICUREZZA = {
   "x-frame-options": "SAMEORIGIN",
 };
 
+// Da dove le pagine possono caricare script, dati, immagini e iframe
+// (Content-Security-Policy): da questo sito e dai servizi che usa, cioè il
+// client di Supabase da jsDelivr e Supabase per account e salvataggi
+// (public/account/cloud.js), Turnstile per il modulo Contattami, Google
+// Analytics dopo il consenso (public/assets/consenso.js) e Cloudflare Web
+// Analytics, se è attivo sul dominio. Il resto il browser lo blocca: un
+// servizio nuovo (uno script, un'API, un video da un altro sito) va aggiunto
+// qui. Gli script scritti dentro le pagine sono bloccati, tranne quello
+// della presentazione in home (public/index.html), che deve girare prima che
+// la pagina si veda: è permesso col suo hash. Se si cambia quello script
+// cambia l'hash, e tools/controlla.mjs dice il valore nuovo da mettere qui.
+// Gli stili scritti nelle pagine restano permessi ('unsafe-inline'), perché
+// li usano i servizi esterni (rischio molto più basso degli script).
+// Non vale per i file dei giochi (/games/), che hanno bisogno di altro
+// (WebAssembly) e stanno in un iframe dello stesso sito.
+const SUPABASE = "wbxgjxlhxuxrfzpihikq.supabase.co";
+const SCRIPT_PRESENTAZIONE = "'sha256-ugkk0sOxcwii9UUXyUn7bUbSgALPgUv8AA5JRqlTsbk='";
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${SCRIPT_PRESENTAZIONE} https://cdn.jsdelivr.net https://challenges.cloudflare.com https://*.googletagmanager.com https://static.cloudflareinsights.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
+  "font-src 'self'",
+  `connect-src 'self' https://${SUPABASE} wss://${SUPABASE} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://challenges.cloudflare.com https://cloudflareinsights.com`,
+  // Il tag di Google a volte apre un iframe nascosto da googletagmanager.com.
+  "frame-src 'self' https://challenges.cloudflare.com https://*.googletagmanager.com",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export default {
   async fetch(request, env) {
     const risposta = await rispondi(request, env);
     const headers = new Headers(risposta.headers);
     for (const [nome, valore] of Object.entries(SICUREZZA)) headers.set(nome, valore);
+    const pagina = (headers.get("content-type") || "").startsWith("text/html");
+    if (pagina && !new URL(request.url).pathname.startsWith("/games/")) headers.set("content-security-policy", CSP);
     // Gli altri indirizzi del Worker (per esempio *.workers.dev per le prove)
     // restano fuori dai motori di ricerca.
     const redirect = risposta.status >= 300 && risposta.status < 400;
