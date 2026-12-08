@@ -26,14 +26,16 @@ export const DEVLOG = [
     id: "2026-12-07-ciccio",
     data: "2026-12-08",
     progetto: "ciccio",
-    titolo: { it: "Vedi chi ti spara: frecce, telecamera più larga e aggancio più furbo", en: "See who's shooting at you: arrows, a wider camera and smarter lock-on" },
+    titolo: { it: "Modifiche che cambiano il modo di combattere, e vedi chi ti spara", en: "Mods that change how you fight, and see who's shooting at you" },
     punti: {
       it: [
+        "Arrivano le modifiche: ogni tre livelli una scheda viola cambia un'azione invece di un numero, come i missili a grappolo, il taser a catena o la schivata che lascia una scia di fuoco. Se ne tengono tre alla volta, e dopo i boss se ne sceglie una fra tre.",
         "In combattimento la telecamera si allarga un poco, così vedi anche chi spara da lontano.",
         "Chi ti prende di mira da fuori dall'inquadratura ha una freccia arancione sul bordo dello schermo, che lampeggia quando il colpo sta per partire.",
         "Col controller l'aggancio sceglie il nemico più pericoloso: prima chi carica o mira, poi élite e tiratori, gli zombie per ultimi.",
       ],
       en: [
+        "Here come the mods: every three levels a purple card changes an action instead of a number, like cluster rockets, a chain taser or a dodge that leaves a trail of fire. You can keep three at a time, and after the bosses you pick one out of three.",
         "In combat the camera pulls back a little, so you can also see who's shooting from afar.",
         "Anyone aiming at you from off-screen gets an orange arrow on the edge of the screen, flashing when the shot is about to go off.",
         "With a controller the lock-on picks the most dangerous enemy: whoever is charging or aiming first, then elites and gunners, zombies last.",
