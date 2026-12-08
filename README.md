@@ -26,6 +26,7 @@ account e salvataggi su **Supabase**, file dei giochi su **Cloudflare R2**.
 | `supabase/saves.sql` | Tabella `saves` dei salvataggi e la sua regola RLS (ognuno vede e scrive solo i propri file), come sono su Supabase: va tenuto allineato al pannello |
 | `public/assets/itch.js` | Sotto il gioco una descrizione brevissima nella lingua del sito, le immagini e il link a itch.io: da `store/itch/` del repo del gioco (sezione "Sito ufotizio.com"), caricato in R2 sotto `<gioco>/itch/` |
 | `tools/carica-giochi.sh` | Carica nel bucket R2 l'export Web di un gioco e la sua pagina itch.io |
+| `tools/controlla.mjs`, `.github/workflows/controlli.yml` | Controlli automatici a ogni pull request e a ogni push su `main` (si lanciano anche a mano con `node tools/controlla.mjs`): testi uguali nelle due lingue, regole del devlog (una voce a settimana per progetto, al massimo 5 punti, in ordine), pagine che usano solo testi e progetti esistenti, niente copertine dei giochi, sintassi dei file JavaScript |
 
 ## Configurazione
 
