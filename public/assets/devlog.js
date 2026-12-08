@@ -31,12 +31,12 @@ export const DEVLOG = [
       it: [
         "Il devlog ha una voce a settimana per ogni gioco e per il sito: più corto e più facile da leggere.",
         "La scheda di Ciccio Massacro racconta il gioco com'è oggi: la campagna in otto livelli, le armi nuove e Nuova partita+.",
-        "Sui telefoni le copertine dei giochi in home non sono più tagliate ai lati.",
+        "In home i due giochi si presentano col nome e una frase, al posto delle vecchie copertine.",
       ],
       en: [
         "The devlog now has one entry a week per game and for the site: shorter and easier to read.",
         "The Cheech Carnage page describes the game as it is today: the eight-level campaign, the new weapons and New game+.",
-        "On phones the game covers on the home page are no longer cropped at the sides.",
+        "On the home page the two games now show their name and a line of text instead of the old covers.",
       ],
     },
   },

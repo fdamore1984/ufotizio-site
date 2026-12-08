@@ -161,7 +161,6 @@ export function rendi(risposta, { id, pagina, lingua }, linguaPaese) {
         e.setInnerContent(voci.map((voce) => `<li>${escape(voce)}</li>`).join(""), { html: true });
       },
     })
-    .on("[data-immagine]", { element(e) { e.setAttribute("src", e.getAttribute("data-immagine").replace("{lingua}", lingua)); } })
     .on("[data-link]", {
       element(e) {
         const destinazione = PAGINE[e.getAttribute("data-link")];
