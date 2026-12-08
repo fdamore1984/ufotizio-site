@@ -14,6 +14,26 @@ export const PROGETTI = {
 
 export const DEVLOG = [
   {
+    id: "2026-12-08-ciccio-frecce-aggancio",
+    data: "2026-12-08",
+    progetto: "ciccio",
+    titolo: { it: "Vedi chi ti spara: frecce, telecamera più larga e aggancio più furbo", en: "See who's shooting at you: arrows, a wider camera and smarter lock-on" },
+    punti: {
+      it: [
+        "In combattimento la telecamera non si avvicina più: si allarga un poco, così vedi anche i tiratori che sparano da lontano.",
+        "Chi ti prende di mira da fuori dall'inquadratura (col laser, caricando il colpo o con la miccia accesa) ha una freccia arancione sul bordo dello schermo, che cresce e lampeggia quando il colpo sta per partire.",
+        "Col controller l'aggancio sceglie il nemico più pericoloso: prima chi carica o mira, anche il cecchino da lontano, poi élite e tiratori, gli zombie per ultimi; e mentre il boss della Torre si ripara dietro lo scudo, vengono prima i generatori.",
+        "Corretto il conteggio delle mine elettriche dopo che una è scoppiata.",
+      ],
+      en: [
+        "In combat the camera no longer zooms in: it pulls back a little, so you can also see the gunners shooting from afar.",
+        "Anyone taking aim at you from off-screen (with a laser, a charging strike or a lit fuse) gets an orange arrow on the edge of the screen, growing and flashing as the shot is about to go off.",
+        "With a controller the lock-on picks the most dangerous enemy: first whoever is charging or aiming, even the sniper from afar, then elites and gunners, zombies last; and while the Tower boss hides behind its shield, the generators come first.",
+        "Fixed the electric mine count after one goes off.",
+      ],
+    },
+  },
+  {
     id: "2026-11-29-ciccio-carneficina-web-fluido",
     data: "2026-11-29",
     progetto: "ciccio",
