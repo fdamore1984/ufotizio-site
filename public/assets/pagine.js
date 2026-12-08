@@ -3,7 +3,9 @@
 // Worker (src/pagine.js), che rende ogni pagina partendo dal suo modello in
 // public/ e ne scrive titolo, descrizione, link alternativi, sitemap e dati
 // strutturati. Nelle pagine si indicano con <html data-pagina="id"> e nei
-// link con data-link="id".
+// link con data-link="id". immagine è quella delle anteprime dei link
+// (og:image): le pagine dei giochi non ce l'hanno, così chi condivide un
+// gioco vede solo titolo e descrizione.
 
 export const SITO = "https://ufotizio.com";
 
@@ -20,7 +22,6 @@ export const PAGINE = {
     modello: "/ciccio-massacro",
     titolo: "ciccio.pagina",
     descrizione: "ciccio.meta",
-    immagine: "/assets/ciccio-massacro-{lingua}.png",
     gioco: { nome: "ciccio.nome", intro: "ciccio.intro", genere: ["Action RPG", "Post-apocalyptic"], itch: "https://fdamore1984.itch.io/ciccio-massacro" },
   },
   gobelino: {
@@ -28,7 +29,6 @@ export const PAGINE = {
     modello: "/gobelino",
     titolo: "gobelino.pagina",
     descrizione: "gobelino.meta",
-    immagine: "/assets/gobelino-{lingua}.png",
     gioco: { nome: "gobelino.nome", intro: "gobelino.intro", genere: ["Action RPG", "Fantasy"], itch: "https://fdamore1984.itch.io/gobelino" },
   },
   devlog: {

@@ -14,6 +14,9 @@
   settimana c'è già si aggiorna quella, senza aggiungerne un'altra: al
   massimo 5 punti brevi, scritti per chi gioca, senza dettagli tecnici né
   piccole correzioni (le regole sono in cima al file).
+- Niente copertine dei giochi: in home le schede dei giochi sono di solo
+  testo e le pagine dei giochi non hanno `og:image`, così anche i link
+  condivisi mostrano solo titolo e descrizione.
 - I giochi non si toccano da qui: stanno nei loro repo e nel bucket R2. Il
   contratto fra sito e giochi per i salvataggi è `window.ufotizioCloud`
   (vedi `docs/web.md` nei repo dei giochi): se cambia, va cambiato insieme

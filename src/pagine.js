@@ -30,10 +30,6 @@ function escape(valore) {
   return String(valore).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-function immagine(pagina, lingua) {
-  return SITO + pagina.immagine.replace("{lingua}", lingua);
-}
-
 function data(giorno, lingua) {
   return new Intl.DateTimeFormat(lingua === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     .format(new Date(giorno + "T00:00:00Z"));
@@ -52,7 +48,7 @@ function datiStrutturati(id, pagina, lingua) {
       ...(altroNome !== t(gioco.nome) ? { alternateName: altroNome } : {}),
       description: t(gioco.intro),
       url,
-      image: immagine(pagina, lingua),
+      ...(pagina.immagine ? { image: SITO + pagina.immagine } : {}),
       genre: gioco.genere,
       gamePlatform: ["Web browser", "Windows", "Linux", "Steam Deck"],
       operatingSystem: "Windows, Linux, SteamOS, Web",
@@ -109,10 +105,10 @@ function intestazione(id, pagina, lingua) {
     `<meta property="og:title" content="${escape(t(pagina.titolo))}">`,
     `<meta property="og:description" content="${escape(t(pagina.descrizione))}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${immagine(pagina, lingua)}">`,
+    ...(pagina.immagine ? [`<meta property="og:image" content="${SITO + pagina.immagine}">`] : []),
     `<meta property="og:locale" content="${LOCALE[lingua]}">`,
     `<meta property="og:locale:alternate" content="${LOCALE[altra]}">`,
-    `<meta name="twitter:card" content="${pagina.gioco ? "summary_large_image" : "summary"}">`,
+    `<meta name="twitter:card" content="summary">`,
     `<script type="application/ld+json">${JSON.stringify(datiStrutturati(id, pagina, lingua)).replace(/</g, "\\u003c")}</script>`,
   ];
   return tag.join("\n") + "\n";
