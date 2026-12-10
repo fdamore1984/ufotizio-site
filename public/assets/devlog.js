@@ -24,23 +24,23 @@ export const PROGETTI = {
 export const DEVLOG = [
   {
     id: "2026-12-07-ciccio",
-    data: "2026-12-09",
+    data: "2026-12-10",
     progetto: "ciccio",
-    titolo: { it: "Modifiche, pezzi unici, voti dei livelli e una voce alla radio", en: "Mods, unique gear, level grades and a voice on the radio" },
+    titolo: { it: "Modifiche, pezzi unici, voti dei livelli, una voce alla radio ed élite col nome", en: "Mods, unique gear, level grades, a voice on the radio and named elites" },
     punti: {
       it: [
         "Arrivano le modifiche: ogni tre livelli una scheda viola cambia un'azione invece di un numero, come i missili a grappolo, il taser a catena o la schivata che lascia una scia di fuoco. Se ne tengono tre alla volta, e dopo i boss se ne sceglie una fra tre.",
         "Dalle casse delle aree segrete e dai boss escono dieci pezzi unici, ognuno col suo effetto, come la catena che dà fuoco ai nemici o il giubbotto che dà la scossa a chi ti colpisce. Con i rottami, nell'officina dei commercianti, migliori sei armi fino al terzo grado, per sempre.",
         "A fine livello arriva il voto, da S a C, per tempo, nemici, segreti e morti, e ogni livello tiene il suo record; il primo S vale un pezzo unico. Dal menù di pausa, con Scegli livello, rigiochi i livelli finiti con lo stesso Ciccio, e quello che guadagni resta.",
-        "Dalla cima della Torre Topo, un sopravvissuto cinico nascosto nei condotti dell'aria, ti parla alla radio senza fermare il gioco: commenta i livelli, i checkpoint, i massacri e le sconfitte. I boss si presentano con una scheda a fumetto e una didascalia.",
-        "In combattimento la telecamera si allarga un poco e chi ti prende di mira da fuori dall'inquadratura ha una freccia arancione sul bordo dello schermo; col controller l'aggancio sceglie il nemico più pericoloso: prima chi carica o mira, gli zombie per ultimi.",
+        "Topo, un sopravvissuto cinico in cima alla Torre, ti parla alla radio senza fermare il gioco. In combattimento la telecamera si allarga, una freccia arancione segna chi ti mira da fuori dall'inquadratura e col controller l'aggancio sceglie il nemico più pericoloso.",
+        "In fondo a ogni livello senza boss ti aspetta un élite col suo nome, chiuso con te in una piccola arena: il Casellante, il Macellaio, la Sirena, il Gonfio, il Primario e il Caporeparto, ognuno con due abilità. Come i boss si presentano con una scheda a fumetto, e lasciano un pezzo unico.",
       ],
       en: [
         "Here come the mods: every three levels a purple card changes an action instead of a number, like cluster rockets, a chain taser or a dodge that leaves a trail of fire. You can keep three at a time, and after the bosses you pick one out of three.",
         "Secret-area crates and bosses drop ten unique pieces, each with its own effect, like a chain that sets enemies on fire or a vest that shocks whoever hits you. With scrap, at the traders' workshop, you upgrade six weapons up to the third tier, for good.",
         "Every level now ends with a grade from S to C for time, enemies, secrets and deaths, and each level keeps its record; your first S is worth a unique piece. From the pause menu, Choose level lets you replay finished levels with the same Cheech, keeping whatever you earn.",
-        "From the top of the Tower, Rat, a cynical survivor hiding in the air ducts, talks to you over the radio without stopping the game: he comments on the levels, the checkpoints, your massacres and your deaths. Bosses introduce themselves with a comic-book card and a caption.",
-        "In combat the camera pulls back a little and anyone aiming at you from off-screen gets an orange arrow on the edge of the screen; with a controller the lock-on picks the most dangerous enemy: whoever is charging or aiming first, zombies last.",
+        "Rat, a cynical survivor at the top of the Tower, talks to you over the radio without stopping the game. In combat the camera pulls back, an orange arrow marks anyone aiming at you from off-screen and with a controller the lock-on picks the most dangerous enemy.",
+        "At the end of every level without a boss a named elite is waiting, locked in a small arena with you: the Tollkeeper, the Butcher, the Siren, the Bloat, the Chief Surgeon and the Foreman, each with two abilities. Like the bosses they show up with a comic-book card, and they drop a unique piece.",
       ],
     },
   },
