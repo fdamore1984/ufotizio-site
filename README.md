@@ -19,11 +19,13 @@ account e salvataggi su **Supabase**, file dei giochi su **Cloudflare R2**.
 | `public/assets/ufotizio.png`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Logo di Ufotizio (i tre UFO verdi) e le sue icone per il browser e per iPhone |
 | `public/contatti.html`, `public/assets/contatti.js`, `src/contatti.js` | Pagina Contattami (`/contattami`, `/en/contact`): il modulo manda nome, email e messaggio a `POST /api/contatti`; il Worker controlla origine, campo esca, limite di invii per IP, verifica umana con Cloudflare Turnstile e campi, e gira il messaggio come email di solo testo con Resend (l'indirizzo di destinazione non arriva mai nella pagina) |
 | `public/privacy.html` | Privacy e cookie; il banner del consenso a Google Analytics è `public/assets/consenso.js` |
-| `public/account.html`, `public/account/pagina.js` | Pagina dell'account (`/account`): accesso con link via email (magic link di Supabase), che riporta solo a pagine dello stesso sito (`?back=`); con l'accesso fatto mostra i salvataggi gioco per gioco, con il pulsante per cancellarli, e il pulsante per cancellare l'account |
+| `public/account.html`, `public/account/pagina.js` | Pagina dell'account (`/account`): accesso con link via email (magic link di Supabase), che riporta solo a pagine dello stesso sito (`?back=`); con l'accesso fatto mostra i salvataggi gioco per gioco, con il pulsante per cancellarli, il nome in classifica (nei metadati dell'account, `nome_classifica`) e i propri punteggi nelle classifiche, ognuno col pulsante per toglierlo, e il pulsante per cancellare l'account |
 | `public/_headers` | Intestazioni di sicurezza (nosniff, Referrer-Policy, niente iframe da altri siti) dei file di `/assets/` e `/account/` e cache lunga dei font; per il resto le mette `src/worker.js` (`SICUREZZA` e `CSP`) |
-| `public/ciccio-massacro.html`, `public/gobelino.html` | Pagina di un gioco: il gioco in un iframe, che si scarica solo col pulsante Gioca, il pulsante Schermo intero (`public/assets/play.js`), cosa si può fare nel gioco e le sue ultime voci del devlog |
-| `public/account/cloud.js` | Client Supabase, intestazione (Accedi, oppure l'icona del profilo con email, Gestisci l'account ed Esci) e `window.ufotizioCloud` per i salvataggi e la lingua dei giochi (contratto in `docs/web.md` nei repo dei giochi) |
+| `public/ciccio-massacro.html`, `public/gobelino.html` | Pagina di un gioco: il gioco in un iframe, che si scarica solo col pulsante Gioca, il pulsante Schermo intero (`public/assets/play.js`), cosa si può fare nel gioco, la classifica (solo Ciccio Massacro, `public/assets/classifica.js`) e le sue ultime voci del devlog |
+| `public/account/cloud.js` | Client Supabase, intestazione (Accedi, oppure l'icona del profilo con email, Gestisci l'account ed Esci) e `window.ufotizioCloud` per i salvataggi, la lingua e le classifiche dei giochi (`submitScore`; contratto in `docs/web.md` nei repo dei giochi) |
 | `supabase/saves.sql` | Tabella `saves` dei salvataggi e la sua regola RLS (ognuno vede e scrive solo i propri file), come sono su Supabase: va tenuto allineato al pannello |
+| `supabase/classifica.sql` | Tabella `classifica` (per ogni account, gioco e classifica la partita migliore, per ora la modalità Orda di Ciccio Massacro) con le sue regole RLS: la leggono tutti, ognuno scrive solo la propria riga; le righe se ne vanno con l'account. Va eseguita una volta nel SQL Editor di Supabase: finché non c'è il gioco dice che la classifica non risponde e le pagine non la mostrano |
+| `public/assets/classifica.js` | Sotto il gioco i primi dieci della classifica (e la riga di chi ha l'accesso, se è più in basso), col nome scelto nella pagina dell'account o "Giocatore" con un codice preso dall'account, mai l'email; si aggiorna quando il gioco manda un record nuovo |
 | `supabase/cancella-account.sql` | Funzione `cancella_account` che usa il pulsante "Cancella l'account": cancella i salvataggi e l'utente di chi la chiama, e solo quello; va eseguita una volta nel SQL Editor di Supabase |
 | `public/assets/itch.js` | Sotto il gioco una descrizione brevissima nella lingua del sito, le immagini e il link a itch.io: da `store/itch/` del repo del gioco (sezione "Sito ufotizio.com"), caricato in R2 sotto `<gioco>/itch/` |
 | `tools/carica-giochi.sh` | Carica nel bucket R2 l'export Web di un gioco e la sua pagina itch.io |
@@ -32,8 +34,10 @@ account e salvataggi su **Supabase**, file dei giochi su **Cloudflare R2**.
 ## Configurazione
 
 - **Supabase**: tabella `saves` con RLS (SQL in `docs/web.md` dei giochi e in
-  `supabase/saves.sql`) e funzione `cancella_account` (`supabase/cancella-account.sql`,
-  senza il pulsante "Cancella l'account" risponde con un errore);
+  `supabase/saves.sql`), funzione `cancella_account` (`supabase/cancella-account.sql`,
+  senza il pulsante "Cancella l'account" risponde con un errore) e tabella
+  `classifica` con RLS (`supabase/classifica.sql`, senza la classifica dei
+  giochi non c'è);
   in *Authentication → URL Configuration* Site URL `https://ufotizio.com` e
   Redirect URLs `https://ufotizio.com/**`, `https://www.ufotizio.com/**` e
   `https://ufotizio-site.fabriziodamore1984.workers.dev/**` per le prove (mai

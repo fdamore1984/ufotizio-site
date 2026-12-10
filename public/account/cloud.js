@@ -2,18 +2,50 @@
 // Ogni pagina lo importa come modulo: crea il client, aggiorna l'intestazione
 // (Accedi, oppure l'icona del profilo con email, Gestisci l'account ed Esci) e
 // definisce window.ufotizioCloud, l'oggetto che i giochi usano per i
-// salvataggi e la lingua (contratto in docs/web.md nei repo dei giochi).
+// salvataggi, la lingua e le classifiche (contratto in docs/web.md nei repo
+// dei giochi).
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { lingua, imposta, t } from "/assets/lingua.js";
 
 const SUPABASE_URL = "https://wbxgjxlhxuxrfzpihikq.supabase.co";
 // Chiave pubblica (publishable): fatta per stare nel sito, le regole RLS
-// della tabella saves fanno leggere e scrivere a ognuno solo i propri file.
+// della tabella saves fanno leggere e scrivere a ognuno solo i propri file
+// (e quelle della tabella classifica scrivere solo la propria riga).
 const SUPABASE_KEY = "sb_publishable_EwjC8CLHCyKdoIySYTPmEg_qdUJ4c-j";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let session = null;
+
+// Classifiche dei giochi (tabella classifica, vedi supabase/classifica.sql):
+// i limiti sono gli stessi dei check della tabella.
+const MAX_NOME = 24;
+const MASSIMI = { punti: 1000000000, ondata: 100000, uccisioni: 10000000, secondi: 10000000, serie: 10000000 };
+
+// L'account con l'accesso fatto (null senza).
+export function userId() {
+  return session?.user?.id ?? null;
+}
+
+// Nome in classifica come lo vuole la tabella: niente caratteri di
+// controllo né spazi doppi, al più MAX_NOME caratteri; "" se non resta niente.
+export function pulisciNome(nome) {
+  const pulito = String(nome ?? "").replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(pulito).slice(0, MAX_NOME).join("").trim();
+}
+
+// Nome di un giocatore in classifica: quello scelto nella pagina
+// dell'account o, se non l'ha scelto, "Giocatore" con un codice preso dallo
+// user_id. Mai l'email: la classifica la vedono tutti.
+export function nomeInClassifica(nome, utente) {
+  return pulisciNome(nome) || t("classifica.anonimo") + " " + String(utente ?? "").replace(/-/g, "").slice(0, 4).toUpperCase();
+}
+
+// Il nome scelto dal giocatore (nei metadati dell'account, così vale anche
+// prima della prima partita), o null.
+export function nomeScelto(utente = session?.user) {
+  return pulisciNome(utente?.user_metadata?.nome_classifica) || null;
+}
 
 export function userName() {
   const user = session?.user;
@@ -132,6 +164,49 @@ window.ufotizioCloud = {
       user_id: session.user.id, game, name, text: null, updated_at: updatedAt, deleted: true,
     });
     if (error) console.warn("ufotizio: cancellazione non caricata", error);
+  },
+  // Classifica (per esempio quella della modalità Orda di Ciccio Massacro,
+  // board "orda"): entryJson è il testo JSON della partita finita
+  // ({score, wave, kills, time, combo, version}). Per ogni account e
+  // classifica resta la partita migliore; risponde con un testo JSON
+  // {saved: è il nuovo record dell'account, best: il record, rank: la sua
+  // posizione, 1 più chi ha più punti}. Se qualcosa non va la Promise
+  // fallisce e il gioco dice che la classifica non risponde.
+  async submitScore(game, board, entryJson) {
+    if (!session) throw new Error("ufotizio: classifica senza accesso");
+    const partita = JSON.parse(entryJson);
+    const valore = (chiave, campo) => Math.min(Math.max(Math.trunc(Number(partita[chiave]) || 0), 0), MASSIMI[campo]);
+    const punti = valore("score", "punti");
+    if (punti <= 0) throw new Error("ufotizio: punteggio non valido");
+    const utente = session.user.id;
+    const { data: vecchia, error: errore } = await supabase
+      .from("classifica")
+      .select("punti")
+      .eq("user_id", utente).eq("game", game).eq("board", board)
+      .maybeSingle();
+    if (errore) throw errore;
+    const saved = !vecchia || punti > vecchia.punti;
+    if (saved) {
+      // Il nome dall'account com'è adesso (si può cambiare da un altro
+      // dispositivo); se non si legge, quello della sessione.
+      const { data: aggiornato } = await supabase.auth.getUser();
+      const { error } = await supabase.from("classifica").upsert({
+        user_id: utente, game, board, nome: nomeScelto(aggiornato?.user ?? session.user), punti,
+        ondata: valore("wave", "ondata"), uccisioni: valore("kills", "uccisioni"),
+        secondi: valore("time", "secondi"), serie: valore("combo", "serie"),
+        versione: String(partita.version ?? "").slice(0, 40) || null, creato: new Date().toISOString(),
+      });
+      if (error) throw error;
+      // La classifica della pagina del gioco si aggiorna (assets/classifica.js).
+      window.dispatchEvent(new CustomEvent("ufotizio-classifica", { detail: { game, board } }));
+    }
+    const best = saved ? punti : vecchia.punti;
+    const { count, error } = await supabase
+      .from("classifica")
+      .select("user_id", { count: "exact", head: true })
+      .eq("game", game).eq("board", board).gt("punti", best);
+    if (error) throw error;
+    return JSON.stringify({ saved, best, rank: (count ?? 0) + 1 });
   },
 };
 

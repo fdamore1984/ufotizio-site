@@ -3,12 +3,14 @@
 //   Il link riporta qui e poi alla pagina da cui si è partiti (?back=), o
 //   resta qui se si era aperta direttamente questa pagina.
 // - Con l'accesso fatto: i salvataggi che stanno sull'account, gioco per
-//   gioco, con il pulsante per cancellarli, e il pulsante per cancellare
-//   l'account (funzione cancella_account su Supabase, vedi
+//   gioco, con il pulsante per cancellarli, il nome in classifica e i propri
+//   punteggi nelle classifiche dei giochi (tabella classifica, vedi
+//   supabase/classifica.sql), e il pulsante per cancellare l'account
+//   (funzione cancella_account su Supabase, vedi
 //   supabase/cancella-account.sql).
 // Sta in un file a parte e non nella pagina perché la CSP del Worker blocca
 // gli script scritti nelle pagine (src/worker.js).
-import { supabase, ready } from "/account/cloud.js";
+import { supabase, ready, pulisciNome, nomeInClassifica } from "/account/cloud.js";
 import { lingua, t } from "/assets/lingua.js";
 import { PAGINE } from "/assets/pagine.js";
 
@@ -69,6 +71,7 @@ function mostraGestione() {
   });
   document.getElementById("cancella-account").addEventListener("click", cancellaAccount);
   caricaSalvataggi();
+  caricaClassifiche();
 }
 
 // I salvataggi dell'account, raggruppati per gioco (le righe cancellate
@@ -138,6 +141,116 @@ async function cancellaSalvataggi(cartella, nome, pulsante) {
   }
   esito.textContent = t("account.salvataggi.cancellati").replace("{gioco}", nome);
   await caricaSalvataggi();
+}
+
+// Classifiche: il nome con cui si compare (nei metadati dell'account, così
+// vale anche prima della prima partita, e nelle proprie righe) e i propri
+// punteggi con la posizione, ognuno col pulsante per toglierlo. Finché la
+// tabella non c'è (supabase/classifica.sql) questa parte resta nascosta.
+const numero = new Intl.NumberFormat(lingua === "it" ? "it-IT" : "en-US", { useGrouping: "always" });
+let classificheAperte = false;
+
+async function caricaClassifiche() {
+  const { data: righe, error } = await supabase
+    .from("classifica")
+    .select("game,board,punti,ondata")
+    .eq("user_id", session.user.id)
+    .order("game").order("board");
+  if (error) {
+    console.warn("ufotizio: classifiche non lette", error);
+    return;
+  }
+  const posti = await Promise.all(righe.map(async (riga) => {
+    const { count, error: errore } = await supabase
+      .from("classifica")
+      .select("user_id", { count: "exact", head: true })
+      .eq("game", riga.game).eq("board", riga.board).gt("punti", riga.punti);
+    return errore ? null : (count ?? 0) + 1;
+  }));
+  if (!classificheAperte) {
+    classificheAperte = true;
+    const campo = document.getElementById("nome");
+    campo.value = pulisciNome(session.user.user_metadata?.nome_classifica);
+    campo.placeholder = nomeInClassifica(null, session.user.id);
+    document.getElementById("nome-classifica").addEventListener("submit", salvaNome);
+    document.getElementById("classifiche").hidden = false;
+  }
+  const elenco = document.getElementById("punteggi");
+  if (righe.length === 0) {
+    const vuoto = document.createElement("li");
+    vuoto.className = "vuoto";
+    vuoto.textContent = t("account.classifica.nessuno");
+    elenco.replaceChildren(vuoto);
+    return;
+  }
+  elenco.replaceChildren(...righe.map((riga, indice) => {
+    const { nome, indirizzo } = gioco(riga.game);
+    const chiave = "classifica.board." + riga.board;
+    const etichetta = nome + " · " + (t(chiave) === chiave ? riga.board : t(chiave));
+    const voce = document.createElement("li");
+    const testo = document.createElement("div");
+    const titolo = document.createElement(indirizzo ? "a" : "strong");
+    titolo.className = "nome";
+    titolo.textContent = etichetta;
+    if (indirizzo) titolo.href = indirizzo;
+    const dettagli = document.createElement("span");
+    dettagli.className = "quando";
+    dettagli.textContent = t(posti[indice] ? "account.classifica.record" : "account.classifica.record_senza_posto")
+      .replace("{punti}", numero.format(riga.punti))
+      .replace("{ondata}", numero.format(riga.ondata))
+      .replace("{posto}", String(posti[indice]));
+    testo.append(titolo, dettagli);
+    const pulsante = document.createElement("button");
+    pulsante.type = "button";
+    pulsante.textContent = t("account.classifica.togli");
+    pulsante.setAttribute("aria-label", t("account.classifica.togli") + ": " + etichetta);
+    pulsante.addEventListener("click", () => togliPunteggio(riga, etichetta, pulsante));
+    voce.append(testo, pulsante);
+    return voce;
+  }));
+}
+
+async function salvaNome(event) {
+  event.preventDefault();
+  const campo = document.getElementById("nome");
+  const pulsante = event.submitter ?? event.target.querySelector("button");
+  const esito = document.getElementById("esito-nome");
+  const nome = pulisciNome(campo.value) || null;
+  campo.value = nome ?? "";
+  pulsante.disabled = true;
+  // Prima l'account (lo legge cloud.js quando manda un punteggio), poi le
+  // righe che ci sono già.
+  const { error } = await supabase.auth.updateUser({ data: { nome_classifica: nome } });
+  const { error: errore } = error
+    ? { error }
+    : await supabase.from("classifica").update({ nome }).eq("user_id", session.user.id);
+  pulsante.disabled = false;
+  if (errore) {
+    console.warn("ufotizio: nome in classifica non salvato", errore);
+    esito.textContent = t("account.classifica.errore");
+    return;
+  }
+  esito.textContent = t("account.classifica.salvato");
+}
+
+async function togliPunteggio(riga, etichetta, pulsante) {
+  if (!confirm(t("account.classifica.conferma").replace("{classifica}", etichetta))) return;
+  const esito = document.getElementById("esito-punteggi");
+  pulsante.disabled = true;
+  const { error } = await supabase
+    .from("classifica")
+    .delete()
+    .eq("user_id", session.user.id)
+    .eq("game", riga.game)
+    .eq("board", riga.board);
+  if (error) {
+    console.warn("ufotizio: punteggio non tolto", error);
+    esito.textContent = t("account.classifica.errore_togli");
+    pulsante.disabled = false;
+    return;
+  }
+  esito.textContent = t("account.classifica.tolto").replace("{classifica}", etichetta);
+  await caricaClassifiche();
 }
 
 async function cancellaAccount() {

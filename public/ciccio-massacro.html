@@ -32,6 +32,12 @@
     <ul data-lista="ciccio.cosa"></ul>
     <p data-testo="gioco.dove">Si gioca gratis qui nel browser, con tastiera e mouse, controller o touch, in italiano o in inglese; con un account i salvataggi ti seguono su ogni dispositivo. Le versioni per Windows, Linux e Steam Deck si scaricano da itch.io.</p>
   </section>
+  <!-- Classifica della modalità Orda (assets/classifica.js, tabella
+       classifica di Supabase): resta nascosta finché non arriva. -->
+  <section class="classifica" data-classifica="ciccio-massacro" data-board="orda" hidden>
+    <h2 data-testo="classifica.orda.titolo">Classifica della modalità Orda</h2>
+    <p data-testo="classifica.orda.spiegazione">La modalità Orda si gioca dal menù principale: ondate senza fine con lo stesso Ciccio per tutti. Con l'accesso fatto, a fine partita il tuo record arriva qui.</p>
+  </section>
   <section class="itch" data-game="ciccio-massacro" data-nome="ciccio.nome" data-itch="https://fdamore1984.itch.io/ciccio-massacro">
     <h2 data-testo="itch.titolo">Il gioco</h2>
   </section>
@@ -47,6 +53,7 @@
   <p data-testo="footer.creato">Giochi creati da fdamore1984 con Claude Code.</p>
 </footer>
 <script type="module" src="/assets/itch.js"></script>
+<script type="module" src="/assets/classifica.js"></script>
 <script type="module" src="/assets/play.js" data-game="ciccio-massacro"></script>
 </body>
 </html>

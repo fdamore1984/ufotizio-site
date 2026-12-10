@@ -25,8 +25,8 @@
     </form>
     <p id="status" role="status"></p>
   </section>
-  <!-- Con l'accesso fatto (account/pagina.js): salvataggi e cancellazione
-       dell'account. -->
+  <!-- Con l'accesso fatto (account/pagina.js): salvataggi, classifiche e
+       cancellazione dell'account. -->
   <section id="gestione" class="gestione" hidden>
     <h1 data-testo="account.gestione.titolo">Il tuo account</h1>
     <p class="connesso"><span data-testo="account.connesso">Hai fatto l'accesso come</span> <strong id="email-account"></strong></p>
@@ -35,6 +35,20 @@
     <p data-testo="account.salvataggi.spiegazione">I salvataggi dei giochi che stanno sul tuo account. Se li cancelli, spariscono anche dagli altri dispositivi la prossima volta che apri il gioco.</p>
     <ul id="salvataggi" class="salvataggi"></ul>
     <p id="esito-salvataggi" role="status"></p>
+    <!-- Classifiche dei giochi (account/pagina.js, tabella classifica di
+         Supabase): compaiono solo se la tabella risponde. -->
+    <div id="classifiche" hidden>
+      <h2 data-testo="account.classifica.titolo">Classifiche</h2>
+      <p data-testo="account.classifica.spiegazione">Il nome con cui compari nelle classifiche dei giochi, visibile a tutti: se lo lasci vuoto compari come «Giocatore» con un codice. Non scrivere la tua email o il tuo nome vero se non vuoi che si vedano.</p>
+      <form id="nome-classifica">
+        <label for="nome" data-testo="account.classifica.nome">Nome in classifica</label>
+        <input id="nome" type="text" maxlength="24" autocomplete="nickname">
+        <button type="submit" data-testo="account.classifica.salva">Salva</button>
+      </form>
+      <p id="esito-nome" role="status"></p>
+      <ul id="punteggi" class="salvataggi"></ul>
+      <p id="esito-punteggi" role="status"></p>
+    </div>
     <h2 data-testo="account.cancella.titolo">Cancellare l'account</h2>
     <p data-testo="account.cancella.spiegazione">Cancella dal sito il tuo account, la tua email e tutti i tuoi salvataggi. Non si può tornare indietro.</p>
     <p><button type="button" id="cancella-account" class="pericolo" data-testo="account.cancella.pulsante">Cancella l'account</button></p>
