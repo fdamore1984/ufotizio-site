@@ -24,22 +24,22 @@ export const PROGETTI = {
 export const DEVLOG = [
   {
     id: "2026-12-07-ciccio",
-    data: "2026-12-10",
+    data: "2026-12-11",
     progetto: "ciccio",
-    titolo: { it: "Modifiche, pezzi unici, voti dei livelli, élite col nome e la modalità Orda", en: "Mods, unique gear, level grades, named elites and Horde mode" },
+    titolo: { it: "Munizioni per ogni arma, modifiche, pezzi unici, élite col nome e la modalità Orda", en: "Ammo for every weapon, mods, unique gear, named elites and Horde mode" },
     punti: {
       it: [
+        "Addio barre di benzina e batteria: ogni arma ha le sue munizioni e i nemici abbattuti lasciano scatole per quelle che stanno finendo. La motosega anche a secco taglia, più piano, il taser si ricarica con le pile e i commercianti vendono casse di munizioni e taniche a poco.",
         "Arrivano le modifiche: ogni tre livelli una scheda viola cambia un'azione invece di un numero, come i missili a grappolo o il taser a catena; se ne tengono tre, e dopo i boss se ne sceglie una fra tre. Coi rottami, all'officina dei commercianti, migliori sei armi per sempre.",
-        "In fondo a ogni livello senza boss ti aspetta un élite col suo nome, chiuso con te in una piccola arena: il Casellante, il Macellaio, la Sirena e altri tre. Battuto, lascia uno dei dieci pezzi unici, ognuno col suo effetto, che escono anche dai boss e dalle casse segrete.",
-        "A fine livello arriva il voto, da S a C, per tempo, nemici, segreti e morti, e ogni livello tiene il suo record; il primo S vale un pezzo unico. Dal menù di pausa, con Scegli livello, rigiochi i livelli finiti con lo stesso Ciccio, e quello che guadagni resta.",
-        "Topo, un sopravvissuto cinico in cima alla Torre, ti parla alla radio senza fermare il gioco. In combattimento la telecamera si allarga, una freccia arancione segna chi ti mira da fuori dall'inquadratura e col controller l'aggancio sceglie il nemico più pericoloso.",
+        "In fondo a ogni livello senza boss ti aspetta un élite col suo nome, chiuso con te in una piccola arena: il Casellante, il Macellaio, la Sirena e altri tre. Sono veri mini boss: schivano, contrattaccano e, se li martelli, spariscono nel fumo. Battuti, lasciano un pezzo unico.",
+        "A fine livello arriva il voto, da S a C, e ogni livello tiene il suo record; con Scegli livello rigiochi i livelli finiti tenendo quello che guadagni. Intanto Topo, un sopravvissuto cinico in cima alla Torre, commenta tutto alla radio senza fermare il gioco.",
         "Nuova modalità Orda, dal menù principale: ondate senza fine in un piazzale tutto suo, con lo stesso Ciccio per tutti, un élite ogni quattro ondate e un boss ogni dieci. Più uccidi senza fermarti, più punti fai, e giocando qui con l'accesso il tuo record entra nella classifica.",
       ],
       en: [
+        "Goodbye fuel and battery bars: every weapon has its own ammo, and the enemies you take down drop boxes for the ones running low. The chainsaw keeps cutting even when dry, just slower, the taser recharges with batteries and traders sell ammo crates and fuel cans on the cheap.",
         "Here come the mods: every three levels a purple card changes an action instead of a number, like cluster rockets or a chain taser; you keep three, and after the bosses you pick one out of three. With scrap, at the traders' workshop, you upgrade six weapons for good.",
-        "At the end of every level without a boss a named elite is waiting, locked in a small arena with you: the Tollkeeper, the Butcher, the Siren and three more. Beat one and it drops one of ten unique pieces, each with its own effect, also found on bosses and in secret crates.",
-        "Every level now ends with a grade from S to C for time, enemies, secrets and deaths, and each level keeps its record; your first S is worth a unique piece. From the pause menu, Choose level lets you replay finished levels with the same Cheech, keeping whatever you earn.",
-        "Rat, a cynical survivor at the top of the Tower, talks to you over the radio without stopping the game. In combat the camera pulls back, an orange arrow marks anyone aiming at you from off-screen and with a controller the lock-on picks the most dangerous enemy.",
+        "At the end of every level without a boss a named elite is waiting, locked in a small arena with you: the Tollkeeper, the Butcher, the Siren and three more. They're true mini bosses: they dodge, strike back and vanish in smoke if you pound them. Beat one and it drops a unique piece.",
+        "Every level now ends with a grade from S to C, and each level keeps its record; Choose level lets you replay finished levels, keeping whatever you earn. Meanwhile Rat, a cynical survivor at the top of the Tower, comments on everything over the radio without stopping the game.",
         "New Horde mode, from the main menu: endless waves in an arena of its own, with the same Cheech for everyone, an elite every four waves and a boss every ten. Keep killing without a break to score more, and play here signed in to get your best score on the leaderboard.",
       ],
     },
