@@ -23,6 +23,26 @@ export const PROGETTI = {
 
 export const DEVLOG = [
   {
+    id: "2026-12-14-ciccio",
+    data: "2026-12-17",
+    progetto: "ciccio",
+    titolo: { it: "Trentuno traguardi e i nomi dei tasti del tuo controller", en: "Thirty-one achievements and button names for your controller" },
+    punti: {
+      it: [
+        "Arrivano i traguardi: sono 31, dalla fuga dal laboratorio all'ondata 20 dell'Orda, passando per la S in tutti i livelli e i cinquemila nemici abbattuti. Quando ne sblocchi uno scende un avviso con la sua medaglia e una campanella, senza fermare il gioco.",
+        "Nel menù principale c'è la pagina Traguardi: quelli fatti, quelli da fare e a che punto sei, più le statistiche della tua carneficina, come nemici abbattuti, élite col nome, bombe H e colpi parati.",
+        "Quello che hai già fatto nelle partite salvate si sblocca subito, al primo avvio. Giocando qui con l'accesso fatto i traguardi restano sul tuo account, e quelli fatti su browser diversi si mettono insieme.",
+        "I tasti a schermo seguono il controller che stai usando: Xbox, PlayStation coi suoi simboli, Nintendo o Steam Deck. Se il tuo viene riconosciuto male, in Opzioni scegli i nomi a mano.",
+      ],
+      en: [
+        "Achievements are here: 31 of them, from escaping the lab to wave 20 of the Horde, by way of an S in every level and five thousand enemies taken down. Unlock one and a notice drops in with its medal and a bell, without stopping the game.",
+        "The main menu has an Achievements page: what you've done, what's left and how far along you are, plus the stats of your carnage, like enemies taken down, named elites, H-bombs and hits parried.",
+        "Whatever you've already done in your saved games unlocks right away, the first time you start. Play here signed in and your achievements stay on your account, and the ones earned in different browsers come together.",
+        "On-screen buttons follow the controller you're using: Xbox, PlayStation with its symbols, Nintendo or Steam Deck. If yours is misread, pick the names yourself in Options.",
+      ],
+    },
+  },
+  {
     id: "2026-12-07-ciccio",
     data: "2026-12-11",
     progetto: "ciccio",
